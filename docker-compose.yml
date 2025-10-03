@@ -1,0 +1,14 @@
+version: '3.5.6'
+
+services:
+  springboot-app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - h2-db
+    environment:
+      # Configure Spring Boot to connect to the H2 database service
+      SPRING_DATASOURCE_URL: jdbc:h2:mem:ticketsdb
+      SPRING_DATASOURCE_USERNAME: sa
+      SPRING_DATASOURCE_PASSWORD:
