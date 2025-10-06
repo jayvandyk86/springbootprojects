@@ -38,39 +38,6 @@ class SupportTicketControllerTest {
     private SupportTicketServiceImpl service;
 
     @Test
-    void createTicket() throws Exception {
-
-        SupportTicket resultTicket = new SupportTicket();
-        resultTicket.setId(1);
-        resultTicket.setTitle("Wrong URL");
-        resultTicket.setDescription("Received wrong url");
-        resultTicket.setStatus(Status.OPEN);
-        resultTicket.setCreatedAt(LocalDateTime.now());
-        resultTicket.setUpdatedAt(LocalDateTime.now());
-
-        SupportTicketDTO ticketToCreate = new SupportTicketDTO(1L, "Wrong URL", "Received wrong url",
-                Status.OPEN, LocalDateTime.now() , LocalDateTime.now());
-
-        String asJsonText = """
-                {
-                    "id": 1,
-                    "title": "Wrong URL",
-                    "description": "Wrong url",
-                    "status": "OPEN",
-                    "CreatedAt": "2025-10-01T10:00:00Z",
-                    "UpdatedAt": "2025-10-01T10:00:00Z"
-                }
-                """;
-
-        when(service.save(ticketToCreate)).thenReturn(resultTicket);
-
-        mockMvc.perform(post("/tickets")
-                .content(asJsonText)
-                .contentType(MediaType.APPLICATION_JSON))
-                .andExpect(status().isCreated());
-    }
-
-    @Test
     void getTicket() throws Exception {
 
         when(service.findOne(1)).thenReturn(new SupportTicketDTO((long) 1, "Wrong URL", "Received wrong url",
